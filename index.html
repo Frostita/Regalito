@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día</title>
+    <!-- Incluye el CDN de Tailwind CSS para un diseño moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Incluye la fuente 'Pacifico' de Google Fonts para un estilo elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        /* Animación para que las flores floten desde cualquier dirección */
+        @keyframes floatFlower {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1.2);
+                opacity: 0;
+            }
+            20% {
+                 opacity: 1;
+            }
+            100% {
+                transform: translate(var(--end-x), var(--end-y)) rotate(720deg) scale(2.0);
+                opacity: 0;
+            }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom right, #fef08a, #fcd34d);
+            overflow: hidden;
+        }
+
+        .flower {
+            animation: floatFlower 8s linear infinite;
+        }
+
+        /* Estilos mejorados para el texto principal sin trazo negro */
+        .title-text {
+            font-family: 'Pacifico', cursive;
+            color: #e56000; /* Un tono de naranja más profundo */
+            text-shadow:
+                2px 2px 0 #fcd34d, /* Sombra dorada */
+                4px 4px 0 #eab308, /* Sombra dorada más oscura */
+                6px 6px 0 #7e3805; /* Sombra profunda para definición */
+        }
+
+        /* Estilos mejorados para el subtítulo */
+        .subtitle-text-styled {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900; /* Fuente más gruesa para mayor impacto */
+            color: #333; /* Color oscuro sólido para visibilidad */
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.4); /* Sombra para que se destaque */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen text-center relative">
+
+    <!-- Contenedor para las flores animadas que entran desde los bordes -->
+    <div id="flower-container" class="absolute inset-0 z-0"></div>
+
+    <!-- Contenedor del mensaje -->
+    <div class="z-10 p-8 rounded-xl">
+        <h1 class="text-6xl md:text-8xl font-bold drop-shadow-lg title-text">
+            Feliz Día
+        </h1>
+        <p class="mt-4 text-xl md:text-2xl subtitle-text-styled">
+            No son fisicas, pero sacan una sonrisa :D♡ .
+        </p>
+    </div>
+
+    <script>
+        // Función para crear una flor animada
+        function createFlower() {
+            const container = document.getElementById('flower-container');
+            const flower = document.createElement('div');
+            
+            // Emoji de girasol como la flor
+            flower.innerHTML = '🌻';
+
+            // Clases de Tailwind y la clase CSS para la animación
+            flower.className = `flower absolute text-5xl md:text-6xl`;
+
+            // Decide aleatoriamente de qué lado entrará la flor
+            const side = Math.floor(Math.random() * 4);
+            let startX, startY, endX, endY;
+
+            switch (side) {
+                case 0: // Desde abajo
+                    startX = `${Math.random() * 100}vw`;
+                    startY = '110vh';
+                    endX = `${Math.random() * 200 - 100}vw`;
+                    endY = `-100vh`;
+                    break;
+                case 1: // Desde arriba
+                    startX = `${Math.random() * 100}vw`;
+                    startY = '-10vh';
+                    endX = `${Math.random() * 200 - 100}vw`;
+                    endY = `110vh`;
+                    break;
+                case 2: // Desde la izquierda
+                    startX = `-10vw`;
+                    startY = `${Math.random() * 100}vh`;
+                    endX = `110vw`;
+                    endY = `${Math.random() * 200 - 100}vh`;
+                    break;
+                case 3: // Desde la derecha
+                    startX = `110vw`;
+                    startY = `${Math.random() * 100}vh`;
+                    endX = `-10vw`;
+                    endY = `${Math.random() * 200 - 100}vh`;
+                    break;
+            }
+
+            // Aplica los estilos de posición y duración de animación
+            flower.style.left = startX;
+            flower.style.top = startY;
+            flower.style.setProperty('--end-x', endX);
+            flower.style.setProperty('--end-y', endY);
+            
+            const randomDuration = 8 + Math.random() * 4;
+            const randomDelay = Math.random() * 2;
+            flower.style.animationDuration = `${randomDuration}s`;
+            flower.style.animationDelay = `${randomDelay}s`;
+            
+            container.appendChild(flower);
+
+            // Elimina la flor después de que termine la animación
+            setTimeout(() => {
+                flower.remove();
+            }, (randomDuration + randomDelay) * 1000);
+        }
+
+        // Crea una nueva flor cada 300 milisegundos para un efecto de entrada rápido
+        setInterval(createFlower, 300);
+    </script>
+</body>
+</html>
